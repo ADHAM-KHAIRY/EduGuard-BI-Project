@@ -1,0 +1,35 @@
+qualification_code,qualification_name,education_level
+1,Secondary education - 12th year or equiv.,Secondary
+2,"Higher education - bachelor's degree",Higher
+3,Higher education - degree,Higher
+4,"Higher education - master's",Higher
+5,Higher education - doctorate,Higher
+6,Frequency of higher education,Higher
+9,12th year of schooling - not completed,Secondary
+10,11th year of schooling - not completed,Secondary
+11,7th year (old),Basic
+12,Other - 11th year of schooling,Secondary
+13,2nd year complementary high school course,Secondary
+14,10th year of schooling,Secondary
+18,General commerce course,Secondary
+19,Basic education 3rd cycle (9th/10th/11th year) or equiv.,Basic
+20,Complementary high school course,Secondary
+22,Technical-professional course,Secondary
+25,Complementary high school course - not concluded,Secondary
+26,7th year of schooling,Basic
+27,2nd cycle of the general high school course,Secondary
+29,9th year of schooling - not completed,Basic
+30,8th year of schooling,Basic
+31,General course of administration and commerce,Secondary
+33,Supplementary accounting and administration,Secondary
+34,Unknown,Unknown
+35,Cannot read or write,Primary or less
+36,Can read without having a 4th year of schooling,Primary or less
+37,Basic education 1st cycle (4th/5th year) or equiv.,Primary or less
+38,Basic education 2nd cycle (6th/7th/8th year) or equiv.,Basic
+39,Technological specialization course,Higher
+40,Higher education - degree (1st cycle),Higher
+41,Specialized higher studies course,Higher
+42,Professional higher technical course,Higher
+43,Higher education - master (2nd cycle),Higher
+44,Higher education - doctorate (3rd cycle),Higher

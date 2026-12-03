@@ -1,0 +1,24 @@
+table 'Intervention Cost'
+	lineageTag: a5991668-d5db-49c6-6e3b-6fcdb2a7d74d
+
+	measure 'Intervention Cost Value' = SELECTEDVALUE ( 'Intervention Cost'[Intervention Cost], 150 )
+		formatString: €#,0;-€#,0;€#,0
+		lineageTag: 16090af0-9c41-622f-a381-603f1e7a17e9
+
+	column 'Intervention Cost'
+		dataType: int64
+		formatString: €#,0;-€#,0;€#,0
+		lineageTag: a2687020-79ba-217b-eb22-56e7a33aee03
+		summarizeBy: none
+		sourceColumn: [Intervention Cost]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Intervention Cost' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 500, 25 ), "Intervention Cost", [Value] )

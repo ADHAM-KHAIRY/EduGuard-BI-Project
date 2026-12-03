@@ -1,0 +1,32 @@
+table DimSemester
+	lineageTag: ffc52297-26fd-74c6-5fb9-f90df01738ab
+
+	column SemesterKey
+		dataType: int64
+		isHidden
+		lineageTag: e57af988-2461-6df2-7680-bd3460937597
+		summarizeBy: none
+		sourceColumn: SemesterKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemesterName
+		dataType: string
+		lineageTag: a9b446b0-c1ce-09bd-6966-987a35b5439f
+		summarizeBy: none
+		sourceColumn: SemesterName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSemester = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dw",Item="DimSemester"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

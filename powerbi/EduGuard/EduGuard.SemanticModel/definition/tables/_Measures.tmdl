@@ -1,0 +1,277 @@
+table _Measures
+	lineageTag: 520fff5f-e7ef-e6c4-7ba6-a4891a367f13
+
+	measure 'Total Students' = COUNTROWS ( FactEnrollment )
+		formatString: #,0
+		displayFolder: 1 Core
+		lineageTag: 902cfdcd-cafc-add8-5fd8-cd9af62930be
+
+	measure Dropouts = CALCULATE ( [Total Students], DimOutcome[Outcome] = "Dropout" )
+		formatString: #,0
+		displayFolder: 1 Core
+		lineageTag: b31c66a8-cc74-f9dc-c920-52c6c15c4875
+
+	measure Graduates = CALCULATE ( [Total Students], DimOutcome[Outcome] = "Graduate" )
+		formatString: #,0
+		displayFolder: 1 Core
+		lineageTag: d6956414-bf3f-ba14-f6ce-65268572c2db
+
+	measure 'Still Enrolled' = CALCULATE ( [Total Students], DimOutcome[Outcome] = "Enrolled" )
+		formatString: #,0
+		displayFolder: 1 Core
+		lineageTag: d3baab81-733d-d6a5-e914-ce1e18c29388
+
+	measure 'Dropout Rate' = DIVIDE ( [Dropouts], [Total Students] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Core
+		lineageTag: 5fe1ca8c-e0af-223f-3d45-0abf2620165f
+
+	measure 'Graduation Rate' = DIVIDE ( [Graduates], [Total Students] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Core
+		lineageTag: da215d9b-0097-4aba-bd08-a1442e36b725
+
+	measure 'Dropout Rate (Completed)' = DIVIDE ( [Dropouts], [Dropouts] + [Graduates] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Core
+		lineageTag: f3fc397f-6f05-4f12-3bd7-c98efac2684e
+
+	measure 'Overall Dropout Rate' = CALCULATE ( [Dropout Rate], REMOVEFILTERS () )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Core
+		lineageTag: 561a7ce7-d064-5127-5d5b-598478309ea4
+
+	measure 'Dropout Rate vs Overall (pp)' = ( [Dropout Rate] - [Overall Dropout Rate] ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 1 Core
+		lineageTag: 8a0e83c3-beb4-a084-818a-3f8f1b9898a7
+
+	measure 'Course Dropout Rank' = IF ( HASONEVALUE ( DimCourse[CourseName] ) && [Total Students] > 0, RANKX ( ALL ( DimCourse[CourseName] ), [Dropout Rate], , DESC, DENSE ) )
+		formatString: #,0
+		displayFolder: 1 Core
+		lineageTag: 281825d9-668d-8b23-3150-09b5a531b5b4
+
+	measure 'Avg Admission Grade' = AVERAGE ( FactEnrollment[AdmissionGrade] )
+		formatString: 0.0
+		displayFolder: 1 Core
+		lineageTag: fe452ea8-f6cf-a248-8d90-d238acaad5ae
+
+	measure 'Avg Age at Enrollment' = CALCULATE ( AVERAGE ( DimStudent[AgeAtEnrollment] ), FactEnrollment )
+		formatString: 0.0
+		displayFolder: 1 Core
+		lineageTag: 0478e72e-4792-f02f-7dd9-2920d887a5e4
+
+	measure 'Revenue Lost to Dropout' = [Dropouts] * [Annual Tuition Value] * [Years Lost Value]
+		formatString: €#,0;-€#,0;€#,0
+		displayFolder: 1 Core
+		lineageTag: 8274e5c2-334b-02d9-bd6a-809012ae3d0e
+
+	measure 'Units Enrolled' = SUM ( FactSemesterPerformance[UnitsEnrolled] )
+		formatString: #,0
+		displayFolder: 2 Academic
+		lineageTag: 1708ee05-0bc7-d4fb-3155-2b44391b4028
+
+	measure 'Units Approved' = SUM ( FactSemesterPerformance[UnitsApproved] )
+		formatString: #,0
+		displayFolder: 2 Academic
+		lineageTag: 92e7ca14-2c95-bbd0-a7d4-81b50658ea54
+
+	measure 'Approval Rate' = DIVIDE ( [Units Approved], [Units Enrolled] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Academic
+		lineageTag: c15487e5-5065-2bda-b178-84b9a4af0d08
+
+	measure 'S1 Approval Rate' = CALCULATE ( [Approval Rate], DimSemester[SemesterKey] = 1 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Academic
+		lineageTag: 5638180e-4e73-93a9-085a-171819fd65c9
+
+	measure 'S2 Approval Rate' = CALCULATE ( [Approval Rate], DimSemester[SemesterKey] = 2 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Academic
+		lineageTag: e8c6b236-004f-784d-cdf8-a74ad23d03cc
+
+	measure 'Avg Grade' = AVERAGE ( FactSemesterPerformance[AvgGrade] )
+		formatString: 0.00
+		displayFolder: 2 Academic
+		lineageTag: 0c9910de-d155-b870-4237-7bda3a9d7ab3
+
+	measure 'Avg Grade S1' = CALCULATE ( [Avg Grade], DimSemester[SemesterKey] = 1 )
+		formatString: 0.00
+		displayFolder: 2 Academic
+		lineageTag: a68506d1-dcd2-d17f-5146-a2528d73e2b3
+
+	measure 'Avg Grade S2' = CALCULATE ( [Avg Grade], DimSemester[SemesterKey] = 2 )
+		formatString: 0.00
+		displayFolder: 2 Academic
+		lineageTag: 6205704c-a9ff-59b6-9219-ddee2e2038fa
+
+	measure 'Grade Change S1 to S2' = [Avg Grade S2] - [Avg Grade S1]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 2 Academic
+		lineageTag: 95557257-3ae6-e1ae-436b-205d3d45248d
+
+	measure 'Students Failing All S1 Units' = CALCULATE ( DISTINCTCOUNT ( FactSemesterPerformance[StudentKey] ), DimSemester[SemesterKey] = 1, FactSemesterPerformance[UnitsEnrolled] > 0, FactSemesterPerformance[UnitsApproved] = 0 )
+		formatString: #,0
+		displayFolder: 2 Academic
+		lineageTag: 75d37c8e-03ca-2ced-5935-ee48c62a69a2
+
+	measure 'Students Fees Overdue' = CALCULATE ( [Total Students], DimFinancialProfile[TuitionUpToDate] = "No" )
+		formatString: #,0
+		displayFolder: 3 Financial & Social
+		lineageTag: e2a6421e-1bba-4ed0-322c-83d8f18e5cb0
+
+	measure '% Fees Overdue' = DIVIDE ( [Students Fees Overdue], [Total Students] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Financial & Social
+		lineageTag: 4864993e-a600-26c6-e6fe-70d28070c7e1
+
+	measure 'Dropout Rate - Fees Overdue' = CALCULATE ( [Dropout Rate], DimFinancialProfile[TuitionUpToDate] = "No" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Financial & Social
+		lineageTag: 964080ef-5ca5-3307-7dce-bea8eddca536
+
+	measure 'Dropout Rate - Fees Paid' = CALCULATE ( [Dropout Rate], DimFinancialProfile[TuitionUpToDate] = "Yes" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Financial & Social
+		lineageTag: 228c4094-1cc4-2675-0a7c-07d7c633c00d
+
+	measure 'Dropout Rate - Scholarship' = CALCULATE ( [Dropout Rate], DimFinancialProfile[IsScholarship] = "Yes" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Financial & Social
+		lineageTag: a117a54f-7a3c-0940-845c-5588f19ecc23
+
+	measure 'Dropout Rate - No Scholarship' = CALCULATE ( [Dropout Rate], DimFinancialProfile[IsScholarship] = "No" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Financial & Social
+		lineageTag: d4b01e5f-c3d3-1cd4-f758-f5d13b9832e6
+
+	measure 'Dropout Rate - First Gen' = CALCULATE ( [Dropout Rate], DimStudent[IsFirstGeneration] = TRUE () )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Financial & Social
+		lineageTag: c2c08a11-1fb6-fc40-e612-51f80db3e3b1
+
+	measure 'Students by Father Education' = CALCULATE ( [Total Students], USERELATIONSHIP ( DimStudent[FatherQualKey], DimParentQualification[ParentQualKey] ) )
+		formatString: #,0
+		displayFolder: 3 Financial & Social
+		lineageTag: e714cb1c-45db-c205-ce7d-5e3588e8d170
+
+	measure 'Enrolled Students Scored' = CALCULATE ( COUNTROWS ( FactDropoutRisk ), FactDropoutRisk[DataSplit] = "Enrolled" )
+		formatString: #,0
+		displayFolder: 4 Early Warning
+		lineageTag: a93adf3b-6625-5f33-7023-af2f9c6ee24b
+
+	measure 'High Risk Students' = CALCULATE ( [Enrolled Students Scored], FactDropoutRisk[RiskBand] = "High" )
+		formatString: #,0
+		displayFolder: 4 Early Warning
+		lineageTag: c25303e2-aace-4e3a-fd5e-19cfb6755cb2
+
+	measure 'Medium Risk Students' = CALCULATE ( [Enrolled Students Scored], FactDropoutRisk[RiskBand] = "Medium" )
+		formatString: #,0
+		displayFolder: 4 Early Warning
+		lineageTag: ac81234a-e81d-7403-5f9f-c3ad0965eac2
+
+	measure '% High Risk' = DIVIDE ( [High Risk Students], [Enrolled Students Scored] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Early Warning
+		lineageTag: 74811b3b-2fec-00d0-940c-76cf8e219ee3
+
+	measure 'Avg Dropout Probability' = CALCULATE ( AVERAGE ( FactDropoutRisk[DropoutProbability] ), FactDropoutRisk[DataSplit] = "Enrolled" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Early Warning
+		lineageTag: cfa21f2c-4d13-c452-bec7-ee3fc7873067
+
+	measure 'Enrolled Dropout Probability' = CALCULATE ( MAX ( FactDropoutRisk[DropoutProbability] ), FactDropoutRisk[DataSplit] = "Enrolled" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Early Warning
+		lineageTag: 921784df-9613-04bc-be7a-7527762f26cf
+
+	measure 'Enrolled Risk Band' = CALCULATE ( MAX ( FactDropoutRisk[RiskBand] ), FactDropoutRisk[DataSplit] = "Enrolled" )
+		displayFolder: 4 Early Warning
+		lineageTag: ca585c40-c24c-2c93-4e47-fa76205a2def
+
+	measure 'Expected Dropouts (Enrolled)' = SUMX ( FILTER ( FactDropoutRisk, FactDropoutRisk[DataSplit] = "Enrolled" ), FactDropoutRisk[DropoutProbability] )
+		formatString: 0.0
+		displayFolder: 4 Early Warning
+		lineageTag: 85901e58-b371-10ec-bed6-f151f6da9656
+
+	measure 'Revenue at Risk' = [Expected Dropouts (Enrolled)] * [Annual Tuition Value] * [Years Lost Value]
+		formatString: €#,0;-€#,0;€#,0
+		displayFolder: 4 Early Warning
+		lineageTag: edfdd41a-0798-8c24-33ba-47abad30c1c5
+
+	measure 'Expected Students Retained' = SUMX ( FILTER ( FactDropoutRisk, FactDropoutRisk[DataSplit] = "Enrolled" && FactDropoutRisk[RiskBand] = "High" ), FactDropoutRisk[DropoutProbability] ) * [Intervention Success Value]
+		formatString: 0.0
+		displayFolder: 4 Early Warning
+		lineageTag: 53ee63e2-3227-e009-a180-1d15bac7afdd
+
+	measure 'Intervention Cost' = [High Risk Students] * [Intervention Cost Value]
+		formatString: €#,0;-€#,0;€#,0
+		displayFolder: 4 Early Warning
+		lineageTag: 149b732a-d672-4b89-a0ce-b0c71ca3f15f
+
+	measure 'Revenue Retained' = [Expected Students Retained] * [Annual Tuition Value] * [Years Lost Value]
+		formatString: €#,0;-€#,0;€#,0
+		displayFolder: 4 Early Warning
+		lineageTag: 5a939bbd-81c7-2b42-be9a-11df542cfc34
+
+	measure 'Net Benefit of Early Warning' = [Revenue Retained] - [Intervention Cost]
+		formatString: €#,0;-€#,0;€#,0
+		displayFolder: 4 Early Warning
+		lineageTag: 50242c86-2525-1a84-9ec2-1e9e6e3f8ff7
+
+	measure 'ROI of Early Warning' = DIVIDE ( [Net Benefit of Early Warning], [Intervention Cost] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Early Warning
+		lineageTag: 37b19126-038e-3309-a7e9-fe18467dc711
+
+	measure 'Test Students' = CALCULATE ( COUNTROWS ( FactDropoutRisk ), FactDropoutRisk[DataSplit] = "Test" )
+		formatString: #,0
+		displayFolder: 5 Model Quality
+		lineageTag: 68347767-473b-9c56-2ecf-178a7f896710
+
+	measure 'Correct Predictions' = CALCULATE ( COUNTROWS ( FactDropoutRisk ), FILTER ( FactDropoutRisk, FactDropoutRisk[DataSplit] = "Test" && FactDropoutRisk[PredictedLabel] = FactDropoutRisk[ActualOutcome] ) )
+		formatString: #,0
+		displayFolder: 5 Model Quality
+		lineageTag: 306a3ec1-d41e-ac4f-b46a-ed168d093251
+
+	measure 'Model Accuracy' = DIVIDE ( [Correct Predictions], [Test Students] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Model Quality
+		lineageTag: 51b125dd-a941-57d9-b932-2ea543da2c7f
+
+	measure 'True Positives' = CALCULATE ( COUNTROWS ( FactDropoutRisk ), FactDropoutRisk[DataSplit] = "Test", FactDropoutRisk[ActualOutcome] = "Dropout", FactDropoutRisk[PredictedLabel] = "Dropout" )
+		formatString: #,0
+		displayFolder: 5 Model Quality
+		lineageTag: d6c7b95f-8685-49f2-8045-314950b1b073
+
+	measure 'Actual Dropouts (Test)' = CALCULATE ( COUNTROWS ( FactDropoutRisk ), FactDropoutRisk[DataSplit] = "Test", FactDropoutRisk[ActualOutcome] = "Dropout" )
+		formatString: #,0
+		displayFolder: 5 Model Quality
+		lineageTag: 41b9778b-67a8-7ca9-5641-64bb7242ce5a
+
+	measure 'Model Recall' = DIVIDE ( [True Positives], [Actual Dropouts (Test)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Model Quality
+		lineageTag: 32d0a1a8-2199-4278-2421-e1c5d107b41c
+
+	measure 'Model Name' = SELECTEDVALUE ( FactDropoutRisk[ModelName], "-" )
+		displayFolder: 6 Labels
+		lineageTag: 48409bf5-4807-9f8c-10c4-975306938517
+
+	measure 'Page Title Overview' = "Student Outcomes - " & IF ( ISFILTERED ( DimCourse[School] ), SELECTEDVALUE ( DimCourse[School], "Multiple schools" ), "All schools" )
+		displayFolder: 6 Labels
+		lineageTag: 2eaf0775-93fb-3a7d-54de-8e8b1596b17f
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e18166d1-8161-5c03-33c2-01451c4393f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = {0}

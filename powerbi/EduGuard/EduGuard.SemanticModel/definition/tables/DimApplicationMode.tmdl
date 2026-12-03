@@ -1,0 +1,40 @@
+table DimApplicationMode
+	lineageTag: b8eecc34-75c7-fe6f-47ed-1d797104d28d
+
+	column ApplicationModeKey
+		dataType: int64
+		isHidden
+		lineageTag: 4f1d579b-ab23-b48c-8453-2921a351ddbd
+		summarizeBy: none
+		sourceColumn: ApplicationModeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModeName
+		dataType: string
+		lineageTag: 73485742-a004-e978-db44-80cf86bb3b18
+		summarizeBy: none
+		sourceColumn: ModeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModeGroup
+		dataType: string
+		lineageTag: b6ec5947-62e1-ce2d-8458-44d03d7d7862
+		summarizeBy: none
+		sourceColumn: ModeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimApplicationMode = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dw",Item="DimApplicationMode"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

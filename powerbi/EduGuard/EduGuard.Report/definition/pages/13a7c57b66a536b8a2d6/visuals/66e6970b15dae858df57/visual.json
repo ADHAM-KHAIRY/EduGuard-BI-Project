@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "66e6970b15dae858df57",
+  "position": {
+    "x": 770,
+    "y": 80,
+    "z": 7000,
+    "height": 96,
+    "width": 240,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Dropout Rate - No Scholarship"
+                }
+              },
+              "queryRef": "_Measures.Dropout Rate - No Scholarship",
+              "nativeQueryRef": "Dropout Rate - No Scholarship"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

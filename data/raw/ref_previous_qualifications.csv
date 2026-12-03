@@ -1,0 +1,18 @@
+qualification_code,qualification_name,education_level
+1,Secondary education,Secondary
+2,"Higher education - bachelor's degree",Higher
+3,Higher education - degree,Higher
+4,"Higher education - master's",Higher
+5,Higher education - doctorate,Higher
+6,Frequency of higher education,Higher
+9,12th year of schooling - not completed,Secondary
+10,11th year of schooling - not completed,Secondary
+12,Other - 11th year of schooling,Secondary
+14,10th year of schooling,Secondary
+15,10th year of schooling - not completed,Secondary
+19,Basic education 3rd cycle (9th/10th/11th year) or equiv.,Basic
+38,Basic education 2nd cycle (6th/7th/8th year) or equiv.,Basic
+39,Technological specialization course,Higher
+40,Higher education - degree (1st cycle),Higher
+42,Professional higher technical course,Higher
+43,Higher education - master (2nd cycle),Higher

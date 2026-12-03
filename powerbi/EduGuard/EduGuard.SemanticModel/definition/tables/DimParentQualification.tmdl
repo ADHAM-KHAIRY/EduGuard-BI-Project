@@ -1,0 +1,48 @@
+table DimParentQualification
+	lineageTag: 1e66e742-2f1f-a8e4-2674-8392baae8a45
+
+	column ParentQualKey
+		dataType: int64
+		isHidden
+		lineageTag: 03620e01-702d-3773-f9d0-27dd0c461507
+		summarizeBy: none
+		sourceColumn: ParentQualKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column QualificationName
+		dataType: string
+		lineageTag: 94f65f6f-37a3-7fd4-222d-8bd25639f4ac
+		summarizeBy: none
+		sourceColumn: QualificationName
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationLevel
+		dataType: string
+		lineageTag: 35bbc446-5a67-dfbf-c660-b58b8f10e961
+		summarizeBy: none
+		sourceColumn: EducationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationRank
+		dataType: int64
+		lineageTag: 234c7ea6-4ce8-909a-6ed3-1d406fabace6
+		summarizeBy: none
+		sourceColumn: EducationRank
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimParentQualification = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dw",Item="DimParentQualification"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "0cf3a98a9cc109fdbc83",
+  "position": {
+    "x": 852,
+    "y": 80,
+    "z": 8000,
+    "height": 96,
+    "width": 198,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Benefit of Early Warning"
+                }
+              },
+              "queryRef": "_Measures.Net Benefit of Early Warning",
+              "nativeQueryRef": "Net Benefit of Early Warning"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

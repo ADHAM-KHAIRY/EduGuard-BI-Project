@@ -1,0 +1,63 @@
+{
+  "source": "SQL Server dw.vw_ML_Dataset",
+  "selected_model": "Decision Tree",
+  "results": [
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.88,
+      "Precision": 0.823,
+      "Recall": 0.884,
+      "F1": 0.852,
+      "ROC-AUC": 0.946
+    },
+    {
+      "Model": "Decision Tree",
+      "Accuracy": 0.886,
+      "Precision": 0.843,
+      "Recall": 0.87,
+      "F1": 0.856,
+      "ROC-AUC": 0.932
+    }
+  ],
+  "test_size": 726,
+  "confusion": {
+    "tn": 396,
+    "fp": 46,
+    "fn": 37,
+    "tp": 247
+  },
+  "enrolled_scored": 794,
+  "enrolled_bands": {
+    "High": 254,
+    "Medium": 215,
+    "Low": 325
+  },
+  "test_flagged": 293,
+  "intervention_cost": 43950.0,
+  "revenue_retained": 86079.5,
+  "net_benefit": 42129.5,
+  "top_tree_features": {
+    "num__S1_ApprovalRate": 0.798,
+    "num__TuitionUpToDate": 0.108,
+    "num__S1_UnitsApproved": 0.047,
+    "cat__School_Education": 0.01,
+    "cat__School_Agriculture & Animal Sciences": 0.01,
+    "cat__Gender_Male": 0.007,
+    "num__AgeAtEnrollment": 0.005,
+    "num__GDP": 0.004,
+    "num__IsScholarship": 0.004,
+    "num__S1_AvgGrade": 0.003
+  },
+  "top_logreg_drivers": {
+    "num__S1_ApprovalRate": -1.742,
+    "num__S1_UnitsApproved": -1.523,
+    "cat__School_Education": 1.401,
+    "num__TuitionUpToDate": -0.911,
+    "cat__School_Technology & Engineering": 0.895,
+    "cat__ParentsHighestEducation_Unknown": 0.877,
+    "cat__Gender_Unknown": 0.777,
+    "cat__ApplicationModeGroup_International": -0.755,
+    "cat__ApplicationModeGroup_Diploma holder": -0.63,
+    "cat__School_Agriculture & Animal Sciences": -0.629
+  }
+}

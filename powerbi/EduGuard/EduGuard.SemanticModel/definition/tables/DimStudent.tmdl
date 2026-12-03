@@ -1,0 +1,141 @@
+table DimStudent
+	lineageTag: 47fb4096-ff0d-57f7-eda2-b345e5b81e55
+
+	column StudentKey
+		dataType: int64
+		isHidden
+		lineageTag: daf1d21c-83c4-0070-97c1-b69ecf775906
+		summarizeBy: none
+		sourceColumn: StudentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentID
+		dataType: string
+		lineageTag: a5ee589b-9c4a-214b-0eaa-b2afcb1285bc
+		summarizeBy: none
+		sourceColumn: StudentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 58204fe0-12fb-3081-8e05-a0fd8f220a3b
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeAtEnrollment
+		dataType: int64
+		lineageTag: b863ec77-eb4a-e2bf-8516-2d7d472f7cad
+		summarizeBy: none
+		sourceColumn: AgeAtEnrollment
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeBand
+		dataType: string
+		lineageTag: 0c57bb5c-b4ab-7593-61b0-b8f78c1d6a09
+		summarizeBy: none
+		sourceColumn: AgeBand
+		sortByColumn: AgeBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeBandSort
+		dataType: int64
+		isHidden
+		lineageTag: b2a42589-afab-a2f3-a5db-015fe25e1822
+		summarizeBy: none
+		sourceColumn: AgeBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: 145ffb4e-71ff-3933-ed11-5afc49f5c949
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column NationalityKey
+		dataType: int64
+		isHidden
+		lineageTag: 098c9830-5a9d-8fe3-da18-49cf720e2020
+		summarizeBy: none
+		sourceColumn: NationalityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MotherQualKey
+		dataType: int64
+		isHidden
+		lineageTag: e913edf7-8d92-57c2-b6fb-9d7518b30431
+		summarizeBy: none
+		sourceColumn: MotherQualKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FatherQualKey
+		dataType: int64
+		isHidden
+		lineageTag: a5b942da-3f3a-0474-23f8-9ab2cee7fcd6
+		summarizeBy: none
+		sourceColumn: FatherQualKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentsHighestEducation
+		dataType: string
+		lineageTag: fcce11a9-d2e7-120b-7e2e-5e1967fc6994
+		summarizeBy: none
+		sourceColumn: ParentsHighestEducation
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsFirstGeneration
+		dataType: boolean
+		lineageTag: 116a1f38-9280-33ab-eff1-fd28ba17351d
+		summarizeBy: none
+		sourceColumn: IsFirstGeneration
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDisplaced
+		dataType: boolean
+		lineageTag: ce93b54e-e55b-c35d-5f1d-1dc370e96249
+		summarizeBy: none
+		sourceColumn: IsDisplaced
+
+		annotation SummarizationSetBy = Automatic
+
+	column HasSpecialNeeds
+		dataType: boolean
+		lineageTag: 94be5ded-6b83-7c88-ccae-285da26df8b3
+		summarizeBy: none
+		sourceColumn: HasSpecialNeeds
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsInternational
+		dataType: boolean
+		lineageTag: 002dba8a-f419-b6d2-af57-07612f062c60
+		summarizeBy: none
+		sourceColumn: IsInternational
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimStudent = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dw",Item="DimStudent"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

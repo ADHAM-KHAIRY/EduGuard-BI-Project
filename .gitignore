@@ -1,0 +1,13 @@
+# Power BI local cache / settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+# SSIS build output and per-user settings
+ssis/EduGuard_SSIS/bin/
+ssis/EduGuard_SSIS/obj/
+*.dtproj.user
+*.exe
+# Python / notebooks
+__pycache__/
+.ipynb_checkpoints/
+# Generated intermediate
+docs/Project_Report.html

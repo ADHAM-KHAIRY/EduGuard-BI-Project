@@ -1,0 +1,58 @@
+table DimOutcome
+	lineageTag: 05b78181-8c33-cf28-12f2-682cb5cd2213
+
+	column OutcomeKey
+		dataType: int64
+		isHidden
+		lineageTag: 1708f462-a717-f4f0-5c6e-ac29e235da5c
+		summarizeBy: none
+		sourceColumn: OutcomeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outcome
+		dataType: string
+		lineageTag: 04a610d5-3641-eb25-f6e7-80c21828d0f3
+		summarizeBy: none
+		sourceColumn: Outcome
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDropout
+		dataType: boolean
+		lineageTag: db21c77d-253c-2a64-075d-c0a5a4306945
+		summarizeBy: none
+		sourceColumn: IsDropout
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsFinal
+		dataType: boolean
+		lineageTag: c173f0e4-8e2f-d648-e96a-e5fac409c110
+		summarizeBy: none
+		sourceColumn: IsFinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		lineageTag: 1d11981b-c3f5-e3bb-cf87-207c7df4bd35
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimOutcome = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dw",Item="DimOutcome"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

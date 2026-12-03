@@ -1,0 +1,24 @@
+table 'Intervention Success'
+	lineageTag: 73636cb2-a6a0-bcd0-9607-25fdb815e25c
+
+	measure 'Intervention Success Value' = SELECTEDVALUE ( 'Intervention Success'[Intervention Success], 0.25 )
+		formatString: 0%
+		lineageTag: 90393e2a-84f9-5e1e-78ef-daebadc1730e
+
+	column 'Intervention Success'
+		dataType: double
+		formatString: 0%
+		lineageTag: 6d16b46b-1674-b8b1-4288-81633e23ce4d
+		summarizeBy: none
+		sourceColumn: [Intervention Success]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Intervention Success' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 0.6, 0.05 ), "Intervention Success", [Value] )

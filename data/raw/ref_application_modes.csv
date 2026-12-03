@@ -1,0 +1,19 @@
+mode_code,mode_name,mode_group
+1,"1st phase - general contingent",Regular entry
+2,"Ordinance No. 612/93",Special regime
+5,"1st phase - special contingent (Azores Island)",Special contingent
+7,"Holders of other higher courses",Higher-ed holder
+10,"Ordinance No. 854-B/99",Special regime
+15,"International student (bachelor)",International
+16,"1st phase - special contingent (Madeira Island)",Special contingent
+17,"2nd phase - general contingent",Regular entry
+18,"3rd phase - general contingent",Regular entry
+26,"Ordinance No. 533-A/99, item b2 (different plan)",Special regime
+27,"Ordinance No. 533-A/99, item b3 (other institution)",Special regime
+39,"Over 23 years old",Mature student
+42,Transfer,Transfer / change
+43,Change of course,Transfer / change
+44,"Technological specialization diploma holders",Diploma holder
+51,"Change of institution/course",Transfer / change
+53,"Short cycle diploma holders",Diploma holder
+57,"Change of institution/course (international)",Transfer / change

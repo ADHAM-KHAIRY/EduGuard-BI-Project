@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "96911bb0524e33cd7008",
+  "position": {
+    "x": 1060,
+    "y": 80,
+    "z": 9000,
+    "height": 96,
+    "width": 198,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "ROI of Early Warning"
+                }
+              },
+              "queryRef": "_Measures.ROI of Early Warning",
+              "nativeQueryRef": "ROI of Early Warning"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

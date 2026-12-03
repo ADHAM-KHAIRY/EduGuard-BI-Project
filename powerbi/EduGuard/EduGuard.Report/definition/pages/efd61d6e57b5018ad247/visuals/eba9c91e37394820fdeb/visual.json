@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "eba9c91e37394820fdeb",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": 4000,
+    "height": 96,
+    "width": 198,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Enrolled Students Scored"
+                }
+              },
+              "queryRef": "_Measures.Enrolled Students Scored",
+              "nativeQueryRef": "Enrolled Students Scored"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

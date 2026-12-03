@@ -1,0 +1,99 @@
+table FactSemesterPerformance
+	lineageTag: 05554b1c-4ee8-bd2c-14c6-1bee90916cbc
+
+	column StudentKey
+		dataType: int64
+		isHidden
+		lineageTag: 2f1f978a-bdb3-3c34-8e90-da0560546649
+		summarizeBy: none
+		sourceColumn: StudentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemesterKey
+		dataType: int64
+		isHidden
+		lineageTag: 4fd8fb0c-5bd1-a750-93db-aa6a7c1a4fc8
+		summarizeBy: none
+		sourceColumn: SemesterKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseKey
+		dataType: int64
+		isHidden
+		lineageTag: 5882dcc8-8be3-a20d-f694-d0a289ca247f
+		summarizeBy: none
+		sourceColumn: CourseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutcomeKey
+		dataType: int64
+		isHidden
+		lineageTag: 96950a87-a613-5f3e-5c59-06dd06f71be6
+		summarizeBy: none
+		sourceColumn: OutcomeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitsCredited
+		dataType: int64
+		lineageTag: c998aedb-3fb0-73be-9514-2c125f8ee6ad
+		summarizeBy: none
+		sourceColumn: UnitsCredited
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitsEnrolled
+		dataType: int64
+		lineageTag: ec5c1efe-f04d-8160-ce38-b42fa8f55089
+		summarizeBy: none
+		sourceColumn: UnitsEnrolled
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitsEvaluated
+		dataType: int64
+		lineageTag: f2f920aa-51e4-214e-3f46-350226cada9b
+		summarizeBy: none
+		sourceColumn: UnitsEvaluated
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitsApproved
+		dataType: int64
+		lineageTag: a462f4f1-f53d-847f-74d6-893be4a321a3
+		summarizeBy: none
+		sourceColumn: UnitsApproved
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitsWithoutEval
+		dataType: int64
+		lineageTag: 51c4e43e-2e54-35e3-ad28-6717614f5d1b
+		summarizeBy: none
+		sourceColumn: UnitsWithoutEval
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgGrade
+		dataType: double
+		lineageTag: f5ca7f8a-b353-8090-ed07-c52b55199273
+		summarizeBy: none
+		sourceColumn: AvgGrade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSemesterPerformance = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dw",Item="FactSemesterPerformance"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

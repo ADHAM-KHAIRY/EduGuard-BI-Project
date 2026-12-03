@@ -1,0 +1,16 @@
+{
+  "name": "EduGuard",
+  "dataColors": ["#C0392B", "#E67E22", "#27AE60", "#2E86AB", "#8E44AD", "#16A085", "#7F8C8D", "#F1C40F"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2D3D",
+  "tableAccent": "#2E86AB",
+  "good": "#27AE60",
+  "neutral": "#E67E22",
+  "bad": "#C0392B",
+  "textClasses": {
+    "title":  { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#1F2D3D" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1F2D3D" },
+    "label":  { "fontFace": "Segoe UI", "fontSize": 10, "color": "#4A5A6A" },
+    "callout":{ "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#1F2D3D" }
+  }
+}

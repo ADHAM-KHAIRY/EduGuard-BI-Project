@@ -1,0 +1,60 @@
+relationship 241c9537-0e79-7fee-8022-cad3e43437db
+	fromColumn: FactEnrollment.StudentKey
+	toColumn: DimStudent.StudentKey
+
+relationship a4de2f0b-f7cf-8b3b-7431-ba7dd675d525
+	fromColumn: FactEnrollment.CourseKey
+	toColumn: DimCourse.CourseKey
+
+relationship d523cc34-9ec9-5e91-b01f-aeeda22caead
+	fromColumn: FactEnrollment.ApplicationModeKey
+	toColumn: DimApplicationMode.ApplicationModeKey
+
+relationship 55072759-d0e5-f042-1553-b3491b6ecaa5
+	fromColumn: FactEnrollment.PrevQualKey
+	toColumn: DimPrevQualification.PrevQualKey
+
+relationship f86668b1-5893-9a50-e7e5-38be03da941b
+	fromColumn: FactEnrollment.FinancialProfileKey
+	toColumn: DimFinancialProfile.FinancialProfileKey
+
+relationship ce352cbc-5a32-2a84-8a02-9f26ffefcc84
+	fromColumn: FactEnrollment.OutcomeKey
+	toColumn: DimOutcome.OutcomeKey
+
+relationship f068a905-f072-6564-7a3c-f9907ffc7776
+	fromColumn: FactSemesterPerformance.StudentKey
+	toColumn: DimStudent.StudentKey
+
+relationship 856e3141-ea0e-7eb5-a33f-8917de61bf47
+	fromColumn: FactSemesterPerformance.SemesterKey
+	toColumn: DimSemester.SemesterKey
+
+relationship 456b0f44-171b-8f22-9d14-2290655fe09a
+	fromColumn: FactSemesterPerformance.CourseKey
+	toColumn: DimCourse.CourseKey
+
+relationship 8b246f7d-c008-85b8-2025-50b702947292
+	fromColumn: FactSemesterPerformance.OutcomeKey
+	toColumn: DimOutcome.OutcomeKey
+
+relationship 0a199ee0-91d3-0401-b96d-6f6b4105db2a
+	fromColumn: FactDropoutRisk.StudentKey
+	toColumn: DimStudent.StudentKey
+
+relationship 9f95db78-c820-ac4d-ab66-d69851826537
+	fromColumn: FactDropoutRisk.CourseKey
+	toColumn: DimCourse.CourseKey
+
+relationship 38290f6d-5127-34be-4cd0-2d359ffb3e19
+	fromColumn: DimStudent.NationalityKey
+	toColumn: DimNationality.NationalityKey
+
+relationship 3e1ad4e7-02f1-441e-bfef-6720e24fac94
+	fromColumn: DimStudent.MotherQualKey
+	toColumn: DimParentQualification.ParentQualKey
+
+relationship 970fb5d4-d727-cbed-1dfe-8238ab863d0f
+	isActive: false
+	fromColumn: DimStudent.FatherQualKey
+	toColumn: DimParentQualification.ParentQualKey

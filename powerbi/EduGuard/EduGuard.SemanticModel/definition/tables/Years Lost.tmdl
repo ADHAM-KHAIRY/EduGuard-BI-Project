@@ -1,0 +1,24 @@
+table 'Years Lost'
+	lineageTag: 1d09e25b-c14f-fb1d-6682-466222ee2301
+
+	measure 'Years Lost Value' = SELECTEDVALUE ( 'Years Lost'[Years Lost], 2 )
+		formatString: #,0
+		lineageTag: 8387b64a-04cb-5155-5084-2a68a7749f31
+
+	column 'Years Lost'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0c5192a0-bf70-28dc-5656-a4d58837d46a
+		summarizeBy: none
+		sourceColumn: [Years Lost]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Years Lost' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 1, 3, 1 ), "Years Lost", [Value] )

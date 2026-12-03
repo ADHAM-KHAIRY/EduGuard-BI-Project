@@ -1,0 +1,40 @@
+table DimNationality
+	lineageTag: 8a2b511b-1923-8434-7ecc-46fa39f2e77f
+
+	column NationalityKey
+		dataType: int64
+		isHidden
+		lineageTag: 655cab97-844d-d602-de1c-585ed821b37d
+		summarizeBy: none
+		sourceColumn: NationalityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nationality
+		dataType: string
+		lineageTag: 51753984-d74b-e60a-22b5-245a70b82442
+		summarizeBy: none
+		sourceColumn: Nationality
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 0059cab3-5b02-62df-6300-5a29677cd10c
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimNationality = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dw",Item="DimNationality"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

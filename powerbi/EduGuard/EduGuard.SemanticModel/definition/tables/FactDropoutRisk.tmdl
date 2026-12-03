@@ -1,0 +1,101 @@
+table FactDropoutRisk
+	lineageTag: f84e4832-9cf6-86fb-85e6-205a385727cb
+
+	column StudentKey
+		dataType: int64
+		isHidden
+		lineageTag: cedd4ffe-e51a-db6d-5922-c141856a4a90
+		summarizeBy: none
+		sourceColumn: StudentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseKey
+		dataType: int64
+		isHidden
+		lineageTag: 337bcb3e-0b96-567d-5ed6-fa7b687ef7c8
+		summarizeBy: none
+		sourceColumn: CourseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataSplit
+		dataType: string
+		lineageTag: 43072fa1-2cdb-807d-4e28-30bb7cb632a4
+		summarizeBy: none
+		sourceColumn: DataSplit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualOutcome
+		dataType: string
+		lineageTag: c5bb3d40-55cc-9a36-c8ee-41eb977d1283
+		summarizeBy: none
+		sourceColumn: ActualOutcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column DropoutProbability
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 1d9caa64-d510-6a56-c2a3-d2a650921960
+		summarizeBy: none
+		sourceColumn: DropoutProbability
+
+		annotation SummarizationSetBy = Automatic
+
+	column PredictedLabel
+		dataType: string
+		lineageTag: 31b1e5c7-0fe4-87a5-34d9-e9916edcc976
+		summarizeBy: none
+		sourceColumn: PredictedLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskBand
+		dataType: string
+		lineageTag: f734d3a9-a2f0-1c8a-0846-1a3f2a1a04d9
+		summarizeBy: none
+		sourceColumn: RiskBand
+		sortByColumn: RiskBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskBandSort
+		dataType: int64
+		isHidden
+		lineageTag: 36229013-84af-0a25-4355-63d1493d2047
+		summarizeBy: none
+		sourceColumn: RiskBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelName
+		dataType: string
+		lineageTag: c846c499-4e84-66f0-d380-4447628d79ce
+		summarizeBy: none
+		sourceColumn: ModelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadedAt
+		dataType: dateTime
+		isHidden
+		lineageTag: d06b06f2-4083-502f-08c7-56d9577f210d
+		summarizeBy: none
+		sourceColumn: LoadedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactDropoutRisk = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dw",Item="FactDropoutRisk"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

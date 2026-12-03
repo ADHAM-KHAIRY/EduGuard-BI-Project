@@ -1,0 +1,24 @@
+table 'Annual Tuition'
+	lineageTag: 82bf4ace-6c2b-a8fb-6b91-966a5e2c62e7
+
+	measure 'Annual Tuition Value' = SELECTEDVALUE ( 'Annual Tuition'[Annual Tuition], 697 )
+		formatString: €#,0;-€#,0;€#,0
+		lineageTag: 1799b6bc-62be-ed5d-3328-ed269614092d
+
+	column 'Annual Tuition'
+		dataType: int64
+		formatString: €#,0;-€#,0;€#,0
+		lineageTag: f608881b-0b30-c845-76b4-e33833fd9d80
+		summarizeBy: none
+		sourceColumn: [Annual Tuition]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Annual Tuition' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 300, 2000, 50 ), "Annual Tuition", [Value] )

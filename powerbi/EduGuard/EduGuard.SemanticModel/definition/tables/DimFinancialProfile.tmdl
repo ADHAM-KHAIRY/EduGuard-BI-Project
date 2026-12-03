@@ -1,0 +1,56 @@
+table DimFinancialProfile
+	lineageTag: 556dcd33-19fc-a430-48bf-1589a540cc2c
+
+	column FinancialProfileKey
+		dataType: int64
+		isHidden
+		lineageTag: a5370169-e4e7-b37b-47ba-313dfa563de7
+		summarizeBy: none
+		sourceColumn: FinancialProfileKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDebtor
+		dataType: string
+		lineageTag: a87a142f-4d6f-e2fe-4cb3-f6535446151a
+		summarizeBy: none
+		sourceColumn: IsDebtor
+
+		annotation SummarizationSetBy = Automatic
+
+	column TuitionUpToDate
+		dataType: string
+		lineageTag: 6c773a44-fd2e-c219-0dfa-7fbc104159cc
+		summarizeBy: none
+		sourceColumn: TuitionUpToDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsScholarship
+		dataType: string
+		lineageTag: a2b6ed21-d841-d557-61b3-43aade649992
+		summarizeBy: none
+		sourceColumn: IsScholarship
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinancialStatus
+		dataType: string
+		lineageTag: 5a6ba961-38e0-296e-383a-1b2d303031ef
+		summarizeBy: none
+		sourceColumn: FinancialStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimFinancialProfile = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dw",Item="DimFinancialProfile"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

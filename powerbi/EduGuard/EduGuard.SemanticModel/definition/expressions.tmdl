@@ -1,0 +1,9 @@
+expression Server = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5a0c5708-41fb-0d51-68d3-efaced2d50e9
+
+	annotation PBI_ResultType = Text
+
+expression Database = "EduGuardDW" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 94dcac01-4c26-64f0-5834-26af98db8f65
+
+	annotation PBI_ResultType = Text

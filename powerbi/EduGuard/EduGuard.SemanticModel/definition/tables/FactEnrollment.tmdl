@@ -1,0 +1,158 @@
+table FactEnrollment
+	lineageTag: 17ef1285-02ae-aa3b-0b91-8712ef83ca15
+
+	column EnrollmentKey
+		dataType: int64
+		isHidden
+		lineageTag: 2b7e2134-082c-640d-740c-7a0c528a53d9
+		summarizeBy: none
+		sourceColumn: EnrollmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentKey
+		dataType: int64
+		isHidden
+		lineageTag: 596cc4c9-5516-3269-4967-d8b714d02f7c
+		summarizeBy: none
+		sourceColumn: StudentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseKey
+		dataType: int64
+		isHidden
+		lineageTag: 95af41b3-7613-4a15-43b9-2282632fa9b9
+		summarizeBy: none
+		sourceColumn: CourseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ApplicationModeKey
+		dataType: int64
+		isHidden
+		lineageTag: dbaf5c42-be10-dce7-e6c4-eba4627b01c8
+		summarizeBy: none
+		sourceColumn: ApplicationModeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrevQualKey
+		dataType: int64
+		isHidden
+		lineageTag: 9ea7c984-cc5a-fccd-5f64-06cb2add5952
+		summarizeBy: none
+		sourceColumn: PrevQualKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinancialProfileKey
+		dataType: int64
+		isHidden
+		lineageTag: 3f4faec6-36a8-45d0-9245-e19c99ba9fe0
+		summarizeBy: none
+		sourceColumn: FinancialProfileKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutcomeKey
+		dataType: int64
+		isHidden
+		lineageTag: d646f72b-909a-e5ee-784e-859dff2f38bc
+		summarizeBy: none
+		sourceColumn: OutcomeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AttendanceType
+		dataType: string
+		lineageTag: b93ce4e8-32c0-dede-cda4-153b78b14b78
+		summarizeBy: none
+		sourceColumn: AttendanceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ApplicationOrder
+		dataType: int64
+		lineageTag: 7c05a1e1-601c-ca55-2688-284869b2fdb0
+		summarizeBy: none
+		sourceColumn: ApplicationOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrevQualGrade
+		dataType: double
+		lineageTag: 374316bc-c341-bb70-bb08-7ef8cb4563f7
+		summarizeBy: none
+		sourceColumn: PrevQualGrade
+
+		annotation SummarizationSetBy = Automatic
+
+	column AdmissionGrade
+		dataType: double
+		lineageTag: 5a5a1c4f-d752-658d-1255-ef00c70bd04a
+		summarizeBy: none
+		sourceColumn: AdmissionGrade
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnemploymentRate
+		dataType: double
+		lineageTag: 0e877d59-d7e8-6456-b7a0-574f2230c814
+		summarizeBy: none
+		sourceColumn: UnemploymentRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column InflationRate
+		dataType: double
+		lineageTag: 64b28fa8-680f-b086-d663-d26aa4a2feb0
+		summarizeBy: none
+		sourceColumn: InflationRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column GDP
+		dataType: double
+		lineageTag: fb5f45a1-9629-e434-3db3-4585c89321db
+		summarizeBy: none
+		sourceColumn: GDP
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDropout
+		dataType: boolean
+		lineageTag: 361a35e4-f106-ac26-7887-12f4054b1969
+		summarizeBy: none
+		sourceColumn: IsDropout
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Admission Grade Band' = IF ( ISBLANK ( FactEnrollment[AdmissionGrade] ), "Unknown", FORMAT ( FLOOR ( FactEnrollment[AdmissionGrade], 10 ), "0" ) & "-" & FORMAT ( FLOOR ( FactEnrollment[AdmissionGrade], 10 ) + 9, "0" ) )
+		dataType: string
+		lineageTag: 1d0fe2a2-bbb7-8ae5-70a2-ff399a2142d2
+		summarizeBy: none
+		sortByColumn: 'Admission Grade Band Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Admission Grade Band Sort' = IF ( ISBLANK ( FactEnrollment[AdmissionGrade] ), 999, FLOOR ( FactEnrollment[AdmissionGrade], 10 ) )
+		dataType: double
+		isHidden
+		lineageTag: 3983a1a5-4b78-7626-3479-91597e999675
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactEnrollment = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dw",Item="FactEnrollment"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

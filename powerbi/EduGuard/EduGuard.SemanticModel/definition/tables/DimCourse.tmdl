@@ -1,0 +1,40 @@
+table DimCourse
+	lineageTag: a7c26ba0-6d1e-c926-f50a-9613f7ca600a
+
+	column CourseKey
+		dataType: int64
+		isHidden
+		lineageTag: 9042b310-f100-328b-5ae0-06a9357d602f
+		summarizeBy: none
+		sourceColumn: CourseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseName
+		dataType: string
+		lineageTag: 6de5fdea-43f0-a106-9992-11fda56b9ddd
+		summarizeBy: none
+		sourceColumn: CourseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column School
+		dataType: string
+		lineageTag: 57559718-9c97-ebb2-b1e4-68014c864f5f
+		summarizeBy: none
+		sourceColumn: School
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCourse = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dw",Item="DimCourse"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

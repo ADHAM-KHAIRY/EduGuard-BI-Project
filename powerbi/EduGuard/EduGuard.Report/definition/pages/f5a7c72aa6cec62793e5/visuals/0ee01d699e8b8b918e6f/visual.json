@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "0ee01d699e8b8b918e6f",
+  "position": {
+    "x": 270,
+    "y": 80,
+    "z": 5000,
+    "height": 96,
+    "width": 240,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "S2 Approval Rate"
+                }
+              },
+              "queryRef": "_Measures.S2 Approval Rate",
+              "nativeQueryRef": "S2 Approval Rate"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

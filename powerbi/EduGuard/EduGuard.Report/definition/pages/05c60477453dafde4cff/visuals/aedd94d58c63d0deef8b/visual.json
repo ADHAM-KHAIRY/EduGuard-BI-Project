@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "aedd94d58c63d0deef8b",
+  "position": {
+    "x": 770,
+    "y": 150,
+    "z": 9000,
+    "height": 96,
+    "width": 240,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Still Enrolled"
+                }
+              },
+              "queryRef": "_Measures.Still Enrolled",
+              "nativeQueryRef": "Still Enrolled"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+table DimPrevQualification
+	lineageTag: a6d907e2-faf0-a235-1a5c-7f2b3f04a8ef
+
+	column PrevQualKey
+		dataType: int64
+		isHidden
+		lineageTag: f13b6774-911b-9286-5a9c-87e2b3adc208
+		summarizeBy: none
+		sourceColumn: PrevQualKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column QualificationName
+		dataType: string
+		lineageTag: 867ea1a0-1d33-4736-157e-2678e0d69019
+		summarizeBy: none
+		sourceColumn: QualificationName
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationLevel
+		dataType: string
+		lineageTag: 6de3ac6f-a64e-df29-047b-766eff6596a1
+		summarizeBy: none
+		sourceColumn: EducationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPrevQualification = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dw",Item="DimPrevQualification"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
